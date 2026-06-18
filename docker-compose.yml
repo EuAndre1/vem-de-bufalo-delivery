@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vem-de-bufalo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vem_de_bufalo
+      POSTGRES_USER: vem_de_bufalo
+      POSTGRES_PASSWORD: vem_de_bufalo_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - vem_de_bufalo_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vem_de_bufalo -d vem_de_bufalo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  vem_de_bufalo_postgres_data:

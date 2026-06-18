@@ -1,0 +1,2 @@
+ALTER TABLE "AddonGroup"
+  ADD COLUMN "isActive" BOOLEAN NOT NULL DEFAULT true;

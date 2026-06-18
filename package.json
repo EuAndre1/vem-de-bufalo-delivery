@@ -1,26 +1,55 @@
 {
-  "name": "vem-de-bufalo-app",
+  "name": "vem-de-bufalo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts --mode=dev",
+    "db:seed:demo": "tsx prisma/seed.ts --mode=demo",
+    "db:seed:minimal": "tsx prisma/seed.ts --mode=minimal",
+    "db:admin:bootstrap": "tsx scripts/bootstrap-admin.ts",
+    "db:demo:deactivate": "tsx scripts/deactivate-demo-users.ts",
+    "db:backup": "node scripts/backup-postgres.mjs",
+    "db:restore": "node scripts/restore-postgres.mjs",
+    "db:studio": "prisma studio",
+    "db:reset": "prisma migrate reset",
+    "test": "node scripts/run-unit-tests.mjs",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "test:visual": "node scripts/visual-qa.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.8.0"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.4.0",
+    "@prisma/client": "^6.19.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.18.0",
     "next": "16.2.9",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-hook-form": "^7.79.0",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4",
+    "tsx": "^4.22.4",
     "typescript": "^5"
   }
 }

@@ -1,0 +1,59 @@
+import { statusLabels } from "@/components/domain/status-badge";
+import type { OrderStatus } from "@/lib/orders/status-machine";
+
+type StatusEvent = {
+  id: string;
+  status: OrderStatus;
+  actorId?: string | null;
+  reason?: string | null;
+  createdAt: Date;
+};
+
+type AuditLog = {
+  id: string;
+  action: string;
+  actor?: { name: string } | null;
+  metadata?: unknown;
+  createdAt: Date;
+};
+
+export function OrderAuditTimeline({
+  events,
+  auditLogs = [],
+}: {
+  events: StatusEvent[];
+  auditLogs?: AuditLog[];
+}) {
+  return (
+    <section className="rounded-lg border border-border bg-white p-4">
+      <h2 className="font-black">Eventos do pedido</h2>
+      <ol className="mt-3 space-y-3 text-sm">
+        {events.map((event) => (
+          <li key={event.id} className="rounded-lg border border-border p-3">
+            <div className="font-bold">{statusLabels[event.status]}</div>
+            <div className="text-xs text-muted">{event.createdAt.toLocaleString("pt-BR")}</div>
+            {event.reason ? <p className="mt-1 text-muted">{event.reason}</p> : null}
+          </li>
+        ))}
+      </ol>
+      {auditLogs.length > 0 ? (
+        <>
+          <h3 className="mt-5 text-sm font-black">AuditLog administrativo</h3>
+          <ol className="mt-3 space-y-3 text-sm">
+            {auditLogs.map((log) => (
+              <li key={log.id} className="rounded-lg border border-border p-3">
+                <div className="font-bold">{log.action}</div>
+                <div className="text-xs text-muted">
+                  {log.createdAt.toLocaleString("pt-BR")} - {log.actor?.name ?? "Sistema"}
+                </div>
+                <pre className="mt-2 overflow-auto rounded-lg bg-orange-50 p-2 text-xs">
+                  {JSON.stringify(log.metadata, null, 2)}
+                </pre>
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : null}
+    </section>
+  );
+}
